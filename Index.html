@@ -481,6 +481,33 @@ footer b{color:#7fd8ff}
   border:1px dashed rgba(120,200,255,.16);border-radius:14px;font-size:.82rem;
 }
 
+/* ============ MINOR vs MAJOR COMPARE ============ */
+.compare-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.compare-col{
+  border:1px solid rgba(120,200,255,.12);border-radius:12px;
+  padding:14px;background:rgba(10,18,34,.5);
+}
+.compare-col h5{
+  font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:.2em;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.compare-col.minor h5{color:#34d399}
+.compare-col.major h5{color:#f59e0b}
+.compare-col ul{list-style:none}
+.compare-col li{
+  font-size:.82rem;color:#a9bcdd;padding:7px 0 7px 18px;position:relative;
+  border-bottom:1px solid rgba(120,200,255,.06);line-height:1.4;
+}
+.compare-col li:last-child{border-bottom:0}
+.compare-col.minor li::before{content:'▸';position:absolute;left:0;color:#34d399}
+.compare-col.major li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+.compare-col .only-note{
+  font-size:.68rem;color:#5f7098;letter-spacing:.08em;margin-top:10px;
+  font-style:italic;
+}
+
 @media(max-width:620px){
   .row{grid-template-columns:96px 1fr;gap:10px;padding:12px 14px}
   .row-bar{display:none}
@@ -488,6 +515,7 @@ footer b{color:#7fd8ff}
   .sched-head span:last-child{display:none}
   .lookup{width:100%}
   .lookup input{flex:1;width:auto}
+  .compare-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -985,6 +1013,38 @@ function buildPanel(brand){
         </div>`).join('')}
     </div>` : '';
 
+  /* Minor vs Major comparison data — shown in every brand panel */
+  const compareHTML = `
+    <div class="block">
+      <h4><span class="dotmark"></span>MINOR vs MAJOR REPAIR</h4>
+      <div class="compare-grid">
+        <div class="compare-col minor">
+          <h5><span class="dotmark" style="background:#34d399;box-shadow:0 0 10px #34d399"></span>MINOR REPAIR</h5>
+          <ul>
+            <li>Oil &amp; filter change</li>
+            <li>Warning lights check (Engine, Oil, ABS)</li>
+            <li>Fluid top-ups (coolant, brake, washer)</li>
+            <li>Brake &amp; tyre inspection</li>
+            <li>Battery &amp; charging system check</li>
+            <li>Light &amp; wiper operation</li>
+          </ul>
+          <p class="only-note">Minor services are routine maintenance — no major mechanical work.</p>
+        </div>
+        <div class="compare-col major">
+          <h5><span class="dotmark" style="background:#f59e0b;box-shadow:0 0 10px #f59e0b"></span>MAJOR REPAIR</h5>
+          <ul>
+            <li>Everything in a minor service</li>
+            <li>Warning lights such as Engine, Oil, or ABS</li>
+            <li>Clutch replacement</li>
+            <li>Carve hole (core / structural repair)</li>
+            <li>Steering wheel (replace / repair)</li>
+            <li>Cambelt service where applicable</li>
+          </ul>
+          <p class="only-note">Major services include wear-and-tear replacements and safety-critical repairs.</p>
+        </div>
+      </div>
+    </div>`;
+
   panel.innerHTML = `
     <div class="panel-inner">
       <div class="panel-top">
@@ -1005,6 +1065,7 @@ function buildPanel(brand){
             <ul class="notes">${brand.notes.map(n => `<li>${n}</li>`).join('')}</ul>
           </div>
           ${branchHTML}
+          ${compareHTML}
           ${brand.indicative
             ? '<div class="warn">Indicative interval data for this marque — confirm the exact schedule with your dealer.</div>'
             : ''}
