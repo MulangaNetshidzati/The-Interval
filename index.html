@@ -59,7 +59,7 @@ canvas#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
   font-family:'Orbitron',Arial,Helvetica,sans-serif;
 }
 
-/* ============ TOPBAR ============ */
+/* ============ TOPBAR ======= */
 .topbar{
   position:relative;z-index:5;
   display:flex;justify-content:space-between;align-items:center;gap:14px;
@@ -379,11 +379,6 @@ footer b{color:#7fd8ff}
   color:#ffcb6b;border-radius:12px;padding:12px 15px;font-size:.78rem;
   letter-spacing:.06em;line-height:1.5;
 }
-.info{
-  border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.06);
-  color:#7fe5f7;border-radius:12px;padding:12px 15px;font-size:.78rem;
-  letter-spacing:.06em;line-height:1.5;margin-bottom:18px;
-}
 
 .variant-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .vchip{
@@ -473,11 +468,6 @@ footer b{color:#7fd8ff}
   padding:3px 9px;border-radius:999px;
   color:#ff8fa6;border:1px solid rgba(244,63,94,.5);background:rgba(244,63,94,.12);
 }
-.taginfo{
-  font-size:.56rem;font-weight:700;letter-spacing:.18em;
-  padding:3px 9px;border-radius:999px;
-  color:#7fe5f7;border:1px solid rgba(34,211,238,.5);background:rgba(34,211,238,.1);
-}
 .row-bar{height:3px;border-radius:99px;background:rgba(120,200,255,.1);overflow:hidden}
 .row-bar i{
   display:block;height:100%;width:38%;border-radius:99px;
@@ -491,156 +481,32 @@ footer b{color:#7fd8ff}
   border:1px dashed rgba(120,200,255,.16);border-radius:14px;font-size:.82rem;
 }
 
-/* ============================================================
-   DEALER NETWORK — BIG & BOLD
-   ============================================================ */
-.dealer-section{
-  margin-top:34px;
-  padding:28px clamp(18px,3.5vw,38px) 34px;
-  border-radius:24px;
-  border:1px solid rgba(120,200,255,.18);
-  background:
-    radial-gradient(ellipse at 20% 0%, rgba(34,211,238,.10), transparent 55%),
-    radial-gradient(ellipse at 100% 100%, rgba(139,92,246,.10), transparent 55%),
-    linear-gradient(160deg, rgba(14,22,40,.85), rgba(6,10,20,.9));
-  box-shadow:0 26px 60px -28px rgba(34,211,238,.4);
-  position:relative;
-  overflow:hidden;
-  animation:dealerIn .6s cubic-bezier(.2,.9,.2,1) both;
+/* ============ MINOR vs MAJOR COMPARE ============ */
+.compare-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
 }
-@keyframes dealerIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.dealer-section::before{
-  content:'';
-  position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
-  opacity:.7;
+.compare-col{
+  border:1px solid rgba(120,200,255,.12);border-radius:12px;
+  padding:14px;background:rgba(10,18,34,.5);
 }
-.dealer-header{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:18px;flex-wrap:wrap;margin-bottom:22px;
-  padding-bottom:18px;border-bottom:1px solid rgba(120,200,255,.12);
+.compare-col h5{
+  font-family:'Orbitron',sans-serif;font-size:.6rem;letter-spacing:.2em;
+  margin-bottom:12px;display:flex;align-items:center;gap:8px;
 }
-.dealer-header-left{display:flex;align-items:center;gap:16px}
-.dealer-icon{
-  width:56px;height:56px;flex-shrink:0;
-  border-radius:16px;display:grid;place-items:center;
-  background:linear-gradient(145deg, rgba(34,211,238,.18), rgba(139,92,246,.15));
-  border:1px solid var(--accent);
-  box-shadow:0 0 30px -10px var(--accent), 0 0 20px -12px var(--accent) inset;
-  font-size:1.6rem;
+.compare-col.minor h5{color:#34d399}
+.compare-col.major h5{color:#f59e0b}
+.compare-col ul{list-style:none}
+.compare-col li{
+  font-size:.82rem;color:#a9bcdd;padding:7px 0 7px 18px;position:relative;
+  border-bottom:1px solid rgba(120,200,255,.06);line-height:1.4;
 }
-.dealer-heading{display:flex;flex-direction:column;gap:4px}
-.dealer-heading h3{
-  font-family:'Orbitron',sans-serif;
-  font-size:clamp(1.05rem,2.6vw,1.55rem);
-  font-weight:900;letter-spacing:.18em;
-  background:linear-gradient(120deg,#fff,var(--accent) 70%,var(--accent2));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+.compare-col li:last-child{border-bottom:0}
+.compare-col.minor li::before{content:'▸';position:absolute;left:0;color:#34d399}
+.compare-col.major li::before{content:'▸';position:absolute;left:0;color:#f59e0b}
+.compare-col .only-note{
+  font-size:.68rem;color:#5f7098;letter-spacing:.08em;margin-top:10px;
+  font-style:italic;
 }
-.dealer-heading p{
-  font-size:.72rem;letter-spacing:.24em;color:#8ea3c9;
-  font-weight:600;text-transform:uppercase;
-}
-.dealer-count{
-  font-family:'Orbitron',sans-serif;font-size:.66rem;
-  letter-spacing:.22em;font-weight:700;color:var(--accent);
-  padding:8px 16px;border-radius:999px;
-  border:1px solid rgba(34,211,238,.4);
-  background:rgba(34,211,238,.08);
-  box-shadow:0 0 22px -8px var(--accent);
-  white-space:nowrap;
-}
-
-.dealer-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
-  gap:18px;
-}
-@media(max-width:520px){.dealer-grid{grid-template-columns:1fr}}
-
-.dealer-card{
-  position:relative;overflow:hidden;
-  padding:20px 20px 18px;
-  border-radius:16px;
-  background:linear-gradient(160deg, rgba(20,32,54,.85), rgba(9,15,28,.9));
-  border:1px solid rgba(120,200,255,.14);
-  transition:transform .35s cubic-bezier(.2,.9,.2,1), border-color .3s, box-shadow .4s;
-}
-.dealer-card::before{
-  content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at 0% 0%, var(--accent), transparent 55%);
-  opacity:0;transition:opacity .4s;
-}
-.dealer-card:hover{
-  transform:translateY(-6px);
-  border-color:var(--accent);
-  box-shadow:0 24px 50px -22px var(--accent), 0 0 30px -18px var(--accent) inset;
-}
-.dealer-card:hover::before{opacity:.14}
-
-.dealer-card-top{
-  display:flex;justify-content:space-between;align-items:flex-start;
-  gap:14px;margin-bottom:14px;
-}
-.dealer-name{
-  font-family:'Orbitron',sans-serif;
-  font-size:.95rem;font-weight:700;letter-spacing:.06em;
-  color:#eef6ff;line-height:1.35;
-}
-.dealer-brands{
-  display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;
-}
-.dealer-brand-chip{
-  font-size:.62rem;font-weight:700;letter-spacing:.14em;
-  padding:3px 9px;border-radius:999px;
-  color:#04060c;
-  background:linear-gradient(120deg,var(--accent),var(--accent2));
-  text-transform:uppercase;
-  box-shadow:0 0 16px -6px var(--accent);
-}
-
-.dealer-info-row{
-  display:grid;grid-template-columns:auto 1fr;gap:12px 14px;
-  margin-top:6px;padding-top:14px;
-  border-top:1px dashed rgba(120,200,255,.14);
-}
-.dealer-info-icon{
-  font-size:1rem;line-height:1.4;opacity:.9;
-}
-.dealer-info-label{
-  font-size:.58rem;letter-spacing:.22em;font-weight:700;
-  color:#5f7098;text-transform:uppercase;margin-bottom:3px;
-}
-.dealer-info-value{
-  font-size:.86rem;line-height:1.5;color:#c9d6ee;font-weight:500;
-}
-.dealer-info-value.mono{
-  font-family:'Orbitron',sans-serif;font-size:.78rem;
-  color:#8fd8ff;letter-spacing:.03em;
-}
-.dealer-info-value.book{
-  color:#ffcb6b;font-weight:700;letter-spacing:.03em;
-}
-.dealer-assists{
-  display:inline-block;font-size:.58rem;font-weight:700;
-  letter-spacing:.16em;padding:3px 9px;border-radius:999px;
-  color:#7fe5f7;border:1px solid rgba(34,211,238,.5);
-  background:rgba(34,211,238,.1);
-  margin-top:6px;
-}
-
-/* legacy table (kept for fallback) */
-.dealer-table{width:100%;border-collapse:collapse;font-size:.82rem}
-.dealer-table th{
-  text-align:left;font-family:'Orbitron',sans-serif;font-size:.58rem;
-  letter-spacing:.2em;color:#5f7098;padding:8px 10px;
-  border-bottom:1px solid rgba(120,200,255,.12);
-}
-.dealer-table td{
-  padding:10px;border-bottom:1px solid rgba(120,200,255,.06);
-  color:#a9bcdd;vertical-align:top;
-}
-.dealer-table tr:last-child td{border-bottom:0}
 
 @media(max-width:620px){
   .row{grid-template-columns:96px 1fr;gap:10px;padding:12px 14px}
@@ -649,8 +515,7 @@ footer b{color:#7fd8ff}
   .sched-head span:last-child{display:none}
   .lookup{width:100%}
   .lookup input{flex:1;width:auto}
-  .dealer-header{align-items:flex-start}
-  .dealer-count{align-self:flex-start}
+  .compare-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -662,7 +527,7 @@ footer b{color:#7fd8ff}
 
 <header class="topbar">
   <div class="brandmark"><span class="pulse"></span> THE INTERVAL</div>
-  <div class="status">SYSTEM ONLINE · 10 MARQUES</div>
+  <div class="status">SYSTEM ONLINE · 9 MARQUES</div>
 </header>
 
 <section class="hero">
@@ -692,6 +557,7 @@ footer b{color:#7fd8ff}
 <script>
 /* =========================================================
    1. INLINE SVG LOGOS  (no external files = no 404s)
+   Stylised brand marks drawn with vectors.
    ========================================================= */
 const LOGOS = {
 
@@ -775,16 +641,6 @@ const LOGOS = {
       <path d="M80 26 C62 12 28 16 22 38 C16 60 46 62 60 68 C74 74 76 86 56 90 C38 93 24 86 18 74"
             fill="none" stroke="currentColor" stroke-width="10"
             stroke-linecap="round"/>
-    </svg>`,
-
-  chery: `
-    <svg viewBox="0 0 100 100" role="img" aria-label="Chery">
-      <circle cx="50" cy="50" r="42" fill="none"
-              stroke="currentColor" stroke-width="6"/>
-      <path d="M50 18 L58 38 L80 38 L62 52 L68 74 L50 60 L32 74 L38 52 L20 38 L42 38 Z"
-            fill="none" stroke="currentColor" stroke-width="5"
-            stroke-linejoin="round"/>
-      <circle cx="50" cy="50" r="6" fill="currentColor" opacity="0.35"/>
     </svg>`
 };
 
@@ -800,6 +656,9 @@ const TYPE = {
   cambelt: { label:'CAMBELT SERVICE', color:'#f43f5e' }
 };
 
+/* Nissan — 10 000 km cycle:
+   Oil, Minor, Oil, Major, Oil, Minor, Oil, Major...
+   Cambelt on every 90 000 km. */
 function genNissan(max = 260000){
   const rows = [];
   for (let km = 10000; km <= max; km += 10000){
@@ -814,6 +673,9 @@ function genNissan(max = 260000){
   return rows;
 }
 
+/* Renault — 15 000 km cycle:
+   Oil, Minor, Oil, Major, Oil, Minor, Oil, Major...
+   Cambelt on every 60 000 km. */
 function genRenault(max = 390000){
   const rows = [];
   for (let km = 15000; km <= max; km += 15000){
@@ -828,6 +690,7 @@ function genRenault(max = 390000){
   return rows;
 }
 
+/* Simple alternating generator */
 function genAlt(step, max, first){
   const rows = [];
   let n = 1;
@@ -840,131 +703,8 @@ function genAlt(step, max, first){
   return rows;
 }
 
-function genChery(max = 180000){
-  const rows = [];
-  let n = 1;
-  for (let km = 15000; km <= max; km += 15000, n++){
-    const type = n % 2 === 1 ? 'minor' : 'major';
-    rows.push({ km, type, cambelt: km % 90000 === 0 });
-  }
-  return rows;
-}
-
 /* =========================================================
-   3. DEALER NETWORK DATA
-   ========================================================= */
-const DEALERS = [
-  {
-    name:'Action Ford & Chery Krugersdorp',
-    brands:['Ford','Chery'],
-    days:'Mon–Fri 07:30–17:00 · Sat 08:00–12:30 · Sun Closed',
-    book:'06:30 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Action Ford Lichtenburg',
-    brands:['Ford','Suzuki','Chery'],
-    days:'Mon–Thu 07:30–17:30 · Fri 07:30–17:00 · Sat 08:00–12:00 · Sun Closed',
-    book:'07:00 – 15:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Action Ford Modimolle',
-    brands:['Ford'],
-    days:'Mon–Fri 07:15–17:00 · Sat 09:00–12:00 · Sun Closed',
-    book:'07:15 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Action Ford Mokopane',
-    brands:['Ford'],
-    days:'Mon–Fri 07:00–17:00 · Sat Closed · Sun Closed',
-    book:'07:00 – 08:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Action Ford Louis Trichardt',
-    brands:['Ford'],
-    days:'Mon–Fri 07:00–17:00 · Sat 08:00–12:00 · Sun Closed',
-    book:'—',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Suzuki Mazda Kia Haval Louis Trichardt',
-    brands:['Suzuki','Mazda','Kia','Haval'],
-    days:'Mon–Fri 07:00–17:00 · Sat 08:00–12:00 · Sun Closed',
-    book:'07:00 – 12:00',
-    service:'Service'
-  },
-  {
-    name:'Nissan Mthatha',
-    brands:['Nissan','Haval','GWM','Renault'],
-    days:'Mon–Fri 07:30–17:00 · Sat 09:00–12:00 · Sun Closed',
-    book:'07:00 – 10:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Nissan Tokai',
-    brands:['Nissan'],
-    days:'Mon–Fri 07:30–17:30 · Sat 09:00–13:00 · Sun Closed',
-    book:'07:30 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'IC Auto Roodepoort',
-    brands:['Nissan','Renault'],
-    days:'Mon–Fri 07:30–17:30 · Sat 09:00–12:30 · Sun Closed',
-    book:'07:00 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'IC Auto Kempton Park',
-    brands:['Nissan','Renault','Mahindra'],
-    days:'Mon–Fri 07:30–17:30 · Sat 09:30–12:00 · Sun Closed',
-    book:'07:00 – 09:00',
-    service:'Service and minor repairs',
-    assists:'Mahindra'
-  },
-  {
-    name:'IC Auto Benoni',
-    brands:['Nissan','Renault','Mahindra'],
-    days:'Mon–Fri 07:30–17:30 · Sat 08:00–12:00 · Sun Closed',
-    book:'07:30 – 08:30',
-    service:'Service and minor repairs',
-    assists:'Mahindra'
-  },
-  {
-    name:'Mahindra Randfontein',
-    brands:['Mahindra'],
-    days:'Mon–Thu 08:00–17:30 · Fri 08:00–17:00 · Sat 08:00–12:00 · Sun Closed',
-    book:'07:00 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Ford Randfontein (Ben Morgenrood)',
-    brands:['Ford'],
-    days:'Mon–Fri 08:00–17:00 · Sat 08:00–12:00 · Sun Closed',
-    book:'07:00 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Chery Randfontein',
-    brands:['Chery'],
-    days:'Mon–Fri 08:00–17:00 · Sat 08:00–12:00 · Sun Closed',
-    book:'07:00 – 09:00',
-    service:'Service and minor repairs'
-  },
-  {
-    name:'Haval GWM Randfontein',
-    brands:['Haval','GWM'],
-    days:'Mon–Fri 07:30–17:30 · Sat 08:30–12:00 · Sun Closed',
-    book:'07:00 – 09:00',
-    service:'Service and minor repairs'
-  }
-];
-
-/* =========================================================
-   4. BRAND DATABASE
+   3. BRAND DATABASE
    ========================================================= */
 const BRANDS = [
   {
@@ -1122,23 +862,11 @@ const BRANDS = [
       'Minor and major services alternate.'
     ],
     variants:[{ name:'Suzuki · 15 000 km interval', schedule: genAlt(15000, 150000, 'minor') }]
-  },
-
-  {
-    id:'chery', name:'CHERY', accent:'#c30d23', accent2:'#fbd512',
-    tag:'Every 15 000 km',
-    notes:[
-      'Standard Chery SA interval: every 15 000 km or 12 months.',
-      'Minor services on the odd 15 000 km marks; major services every 30 000 km.',
-      'Cambelt service from 90 000 km — includes cambelt and water pump replacement.',
-      '7-year / 75 000 km service plan included on select models.'
-    ],
-    variants:[{ name:'Chery · 15 000 km interval', schedule: genChery() }]
   }
 ];
 
 /* =========================================================
-   5. BACKGROUND CANVAS
+   4. BACKGROUND CANVAS
    ========================================================= */
 (function(){
   const cv  = document.getElementById('bg');
@@ -1185,7 +913,7 @@ const BRANDS = [
 })();
 
 /* =========================================================
-   6. RENDER BRAND GRID
+   5. RENDER BRAND GRID
    ========================================================= */
 const grid = document.getElementById('brandGrid');
 
@@ -1208,7 +936,7 @@ grid.querySelectorAll('.brand-card').forEach(card => {
 });
 
 /* =========================================================
-   7. BOOT ANIMATION
+   6. BOOT ANIMATION
    ========================================================= */
 const bootEl = document.getElementById('boot');
 let bootTimer = null;
@@ -1217,6 +945,7 @@ function playBoot(brand, done){
   bootEl.style.setProperty('--accent',  brand.accent);
   bootEl.style.setProperty('--accent2', brand.accent2);
 
+  /* Rebuild contents every time so CSS animations restart cleanly */
   bootEl.innerHTML = `
     <div class="boot-inner">
       <div class="rings"><span></span><span></span><span></span></div>
@@ -1226,6 +955,7 @@ function playBoot(brand, done){
       <div class="boot-bar"><i></i></div>
     </div>`;
 
+  /* force reflow so the 'active' animations trigger */
   void bootEl.offsetWidth;
   bootEl.classList.add('active');
 
@@ -1237,7 +967,7 @@ function playBoot(brand, done){
 }
 
 /* =========================================================
-   8. DETAIL PANEL
+   7. DETAIL PANEL
    ========================================================= */
 const panel   = document.getElementById('panel');
 const current = { brand:null, variant:0, filter:'all', lookup:null };
@@ -1254,64 +984,6 @@ function openBrand(brand){
 function closePanel(){
   panel.classList.remove('active');
   document.body.classList.remove('locked');
-}
-
-/* -------- BIG DEALER NETWORK SECTION -------- */
-function buildDealerHTML(brand){
-  const dealerRows = DEALERS.filter(d =>
-    d.brands.some(b => b.toUpperCase() === brand.name)
-  );
-  if (!dealerRows.length) return '';
-
-  const cards = dealerRows.map(d => {
-    const brandChips = d.brands.map(b =>
-      `<span class="dealer-brand-chip">${b}</span>`).join('');
-    const assistBadge = d.assists
-      ? `<span class="dealer-assists">ASSISTS ${d.assists.toUpperCase()}</span>`
-      : '';
-    return `
-      <article class="dealer-card">
-        <div class="dealer-card-top">
-          <div>
-            <div class="dealer-name">${d.name}</div>
-            <div class="dealer-brands">${brandChips}</div>
-            ${assistBadge}
-          </div>
-        </div>
-        <div class="dealer-info-row">
-          <div class="dealer-info-icon">🕒</div>
-          <div>
-            <div class="dealer-info-label">Opening Hours</div>
-            <div class="dealer-info-value">${d.days}</div>
-          </div>
-          <div class="dealer-info-icon">📅</div>
-          <div>
-            <div class="dealer-info-label">Booking Window</div>
-            <div class="dealer-info-value book">${d.book}</div>
-          </div>
-          <div class="dealer-info-icon">🔧</div>
-          <div>
-            <div class="dealer-info-label">Service Offered</div>
-            <div class="dealer-info-value">${d.service}</div>
-          </div>
-        </div>
-      </article>`;
-  }).join('');
-
-  return `
-    <section class="dealer-section">
-      <div class="dealer-header">
-        <div class="dealer-header-left">
-          <div class="dealer-icon">🏢</div>
-          <div class="dealer-heading">
-            <h3>DEALER NETWORK</h3>
-            <p>${brand.name} · Authorised &amp; Assisting Centres</p>
-          </div>
-        </div>
-        <div class="dealer-count">${dealerRows.length} LOCATION${dealerRows.length === 1 ? '' : 'S'}</div>
-      </div>
-      <div class="dealer-grid">${cards}</div>
-    </section>`;
 }
 
 function buildPanel(brand){
@@ -1341,7 +1013,37 @@ function buildPanel(brand){
         </div>`).join('')}
     </div>` : '';
 
-  const dealerHTML = buildDealerHTML(brand);
+  /* Minor vs Major comparison data — shown in every brand panel */
+  const compareHTML = `
+    <div class="block">
+      <h4><span class="dotmark"></span>MINOR vs MAJOR REPAIR</h4>
+      <div class="compare-grid">
+        <div class="compare-col minor">
+          <h5><span class="dotmark" style="background:#34d399;box-shadow:0 0 10px #34d399"></span>MINOR REPAIR</h5>
+          <ul>
+            <li>Oil &amp; filter change</li>
+            <li>Warning lights check (Engine, Oil, ABS)</li>
+            <li>Fluid top-ups (coolant, brake, washer)</li>
+            <li>Brake &amp; tyre inspection</li>
+            <li>Battery &amp; charging system check</li>
+            <li>Light &amp; wiper operation</li>
+          </ul>
+          <p class="only-note">Minor services are routine maintenance — no major mechanical work.</p>
+        </div>
+        <div class="compare-col major">
+          <h5><span class="dotmark" style="background:#f59e0b;box-shadow:0 0 10px #f59e0b"></span>MAJOR REPAIR</h5>
+          <ul>
+            <li>Everything in a minor service</li>
+            <li>Warning lights such as Engine, Oil, or ABS</li>
+            <li>Clutch replacement</li>
+            <li>Carve hole (core / structural repair)</li>
+            <li>Steering wheel (replace / repair)</li>
+            <li>Cambelt service where applicable</li>
+          </ul>
+          <p class="only-note">Major services include wear-and-tear replacements and safety-critical repairs.</p>
+        </div>
+      </div>
+    </div>`;
 
   panel.innerHTML = `
     <div class="panel-inner">
@@ -1363,6 +1065,7 @@ function buildPanel(brand){
             <ul class="notes">${brand.notes.map(n => `<li>${n}</li>`).join('')}</ul>
           </div>
           ${branchHTML}
+          ${compareHTML}
           ${brand.indicative
             ? '<div class="warn">Indicative interval data for this marque — confirm the exact schedule with your dealer.</div>'
             : ''}
@@ -1390,13 +1093,12 @@ function buildPanel(brand){
           <div class="sched" id="sched"></div>
         </section>
       </div>
-
-      ${dealerHTML}
     </div>
   `;
 
   panel.querySelector('#backBtn').addEventListener('click', closePanel);
 
+  /* variant switching */
   const bar = panel.querySelector('#variantBar');
   if (bar){
     bar.addEventListener('click', e => {
@@ -1411,6 +1113,7 @@ function buildPanel(brand){
     });
   }
 
+  /* type filter chips */
   panel.querySelector('#chips').addEventListener('click', e => {
     const btn = e.target.closest('.chip');
     if (!btn) return;
@@ -1420,6 +1123,7 @@ function buildPanel(brand){
     renderSched();
   });
 
+  /* km lookup */
   const kmInput  = panel.querySelector('#kmInput');
   const runLookup = () => {
     const val = parseInt(kmInput.value, 10);
@@ -1441,6 +1145,7 @@ function renderSched(){
   const schedEl = panel.querySelector('#sched');
   const banner  = panel.querySelector('#banner');
 
+  /* ---- next due calculation ---- */
   let next = null;
   if (current.lookup != null){
     next = list.find(r => r.km >= current.lookup) || null;
@@ -1462,6 +1167,7 @@ function renderSched(){
     banner.innerHTML = '';
   }
 
+  /* ---- filtering ---- */
   const rows = list.filter(r => {
     if (current.filter === 'all')     return true;
     if (current.filter === 'cambelt') return !!r.cambelt;
